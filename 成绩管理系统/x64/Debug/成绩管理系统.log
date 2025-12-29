@@ -1,0 +1,4 @@
+﻿  text.cpp
+D:\学习\c语言\.vs\成绩管理系统\text.cpp(191,23): warning C4267: “初始化”: 从“size_t”转换到“int”，可能丢失数据
+D:\学习\c语言\.vs\成绩管理系统\text.cpp(191,53): warning C4267: “初始化”: 从“size_t”转换到“int”，可能丢失数据
+  成绩管理系统.vcxproj -> D:\学习\c语言\.vs\成绩管理系统\x64\Debug\成绩管理系统.exe

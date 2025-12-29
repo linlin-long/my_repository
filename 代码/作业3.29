@@ -1,0 +1,85 @@
+#include <iostream>
+using namespace std;
+typedef  int  Elemtype ;
+#define  Maxsize 40
+typedef struct
+{
+	Elemtype sth[Maxsize];
+	int top;
+}Sqstack;
+//初始化
+void Initsqst(Sqstack *&L)
+{
+	L = new Sqstack;
+	L->top = -1;
+}
+//销毁
+void DestroySqst(Sqstack *&L)
+{
+	delete L;
+}
+//判断空栈
+bool SqstEmpty(Sqstack* L)
+{
+	return (L->top == -1);
+}
+//入栈
+bool Push(Sqstack*& L, Elemtype data)
+{
+	if (L->top > Maxsize - 1)
+		return 0;
+	L->top++;
+	L->sth[L->top] = data;
+	return 1;
+}
+//出栈
+bool Pop(Sqstack*& L, Elemtype& data)
+{
+	if (L->top ==-1)
+			return 0;
+		data=L->sth[L->top] ;
+		L->top--;
+		return 1;
+}
+//转换进制
+void zh(Sqstack*& L,Elemtype data,int n)//n表示需要转化的进制
+{
+	while (data != 0)
+	{
+		Push(L,data%n);
+		data = data / n;
+	}
+}
+//取栈顶元素
+bool GetTop(Sqstack* L, Elemtype &data)
+{
+	if (L->top == -1)
+		return 0;
+	data = L->sth[L->top];
+	return 1;
+}
+//输出栈
+void Disp(Sqstack* &L)
+{
+	Elemtype data;
+	while (L->top != -1)
+	{
+		Pop(L, data);
+		cout << data<<"  ";
+	}
+	cout << endl;
+}
+
+int main()
+{
+	Sqstack* L;
+	Initsqst(L);
+	Elemtype data, n;
+	cout << "请输入需要转换进制的数字";
+	cin >> data ;
+	cout << "请输入需要转换的进制，比如转换成二进制，请输入2";
+	cin >> n;
+	zh(L, data, n);
+	Disp(L);
+	return 0;
+}

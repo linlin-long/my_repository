@@ -1,0 +1,124 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+int a[]={1,2,3,4,5};//客户集合 
+int t[]={5,8,4,10,3};//服务时间 
+int d[]={10,12,15,11,20};//预计完成时间 
+int late[5];//记录延迟时间 
+int tempsum;//记录目前总和 
+int alen=sizeof(a)/sizeof(a[0]);
+
+int  diti(int s)
+{
+	int m=0;//记录最大值 
+	int temp[5];//存放计算结果 
+	int compare[5];//比对数值 
+	int p[5];//存放位置 
+	p[0]=0; 
+	temp[0]=0;
+	compare[0]=0;
+	switch (s) {
+		case 1:
+			for(int i=0;i<alen;i++)
+			{
+				temp[i]=t[i];	
+				compare[i]=temp[i];
+			}
+			break;
+		case 2:
+			for(int i=0;i<alen;i++)
+			{
+				temp[i]=d[i]-t[i];	
+				compare[i]=temp[i];
+			}
+			break;
+		case 3:
+			for(int i=0;i<alen;i++)
+			{
+				temp[i]=d[i];	
+				compare[i]=temp[i];
+			}			
+			break;
+		default:
+			break;
+	}
+	
+	sort(temp,temp+alen);
+	 for(int i=0;i<alen;i++)
+	 {
+	 	for(int j=0;j<alen;j++)
+	 	{
+		 	if(temp[i]==compare[j])
+		 	{
+			 	p[i]=j;
+			 	break;
+			 }
+		}
+	}
+	late[0]=0;
+	tempsum=0;
+	m=0;
+	for(int i=0;i<alen;i++)
+	{
+		tempsum+=t[p[i]];
+		late[p[i]]=tempsum-d[p[i]];
+		if(late[p[i]]<0)
+		{
+			late[p[i]]=0;
+		}	
+		if(m<late[p[i]])
+		{
+			m=late[p[i]];
+		} 
+	}
+	return m;
+}
+
+void prin(int num)
+{
+		
+		 //1：（）；2：（）；3：（）；4：（）；5（）。
+		 for(int i=0;i<alen;i++)
+		 {
+			cout<<i<<":("<<late[i]<<")";
+			if(i==alen-1)
+			 {
+				cout<<"。";
+			 }
+			else
+			{
+				cout<<";"; 
+			}
+		 }
+		 
+		 cout<<endl<<"总的最大延迟时间为:("<<num<<")。"<<endl;
+				 	
+}
+int main()
+{
+	//m1按照ti从小到大安排任务，m2 
+	int a[3];
+	cout<<"贪心策略1：按照ti从小到大安排任务，各客户的延迟时间：" <<endl;
+	a[0]=diti(1); 
+	prin(a[0]);
+	cout<<endl;
+	cout<<"贪心策略2：按照di-ti从小到大安排任务，各客户的延迟时间：" <<endl;
+	a[1]=diti(2);
+	prin(a[1]);
+	cout<<endl;
+	cout<<"贪心策略3：按照di从小到大安排任务，各客户的延迟时间：" <<endl;
+	a[2]=diti(3);
+	prin(a[2]);
+	int m=10000000;
+	int x;//记录策略 
+	for(int i=0;i<3;i++)
+	{
+		if(m>a[i])
+		{
+			m=a[i];
+			x=i;
+		}
+	}
+	cout<<"结论：贪心策略"<<x+1<<"的最大延迟达到最小。" <<endl;
+	return 0;
+} 

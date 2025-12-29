@@ -1,0 +1,78 @@
+#include <iostream>
+using namespace std;
+int c[100];
+int A[3];//三个位置分别记录最大子段和，开始位置，结束位置 
+int maxsum(int p[],int i)
+{
+	if(i==0)//出口 
+	{
+		c[i]=p[i];
+		return c[i];
+	}
+	maxsum(p,i-1);//求c[i-1]的值 
+	c[i]=p[i]+c[i-1];//不能和上一步交换顺序，上一步执行前c[i-1]的值没求出来 
+	if(c[i-1]<0)
+		c[i]=p[i];
+				
+}
+void Maxsum(int p[],int len)
+{
+	
+	int b=0;
+	for(int i=0;i<3;i++)//初始化记录数组 
+	{
+		A[i]=0;
+	}
+	for(int i=0;i<len;i++)
+	{
+		if(b>0)
+		{
+			b=b+p[i];
+			
+		}
+		else 
+		{
+			b=p[i]; 
+			A[1]=i;
+		}
+		if(b>A[0])
+		{
+			A[0]=b;
+			A[2]=i;
+		}
+	
+	}
+	 
+	return ;
+ } 
+int main()
+{
+	//int p[]={2,-5,8,11,-3,4,6};
+	int p[]={-5,9,-7,5,-3,-1,6,9,-2,3,-1};
+	int len=sizeof(p)/sizeof(p[0]);
+	maxsum(p,len);
+	
+	cout<<"数组：";
+	for(int i=0;i<len;i++)
+	{
+		cout<<p[i]<<" ";
+	}
+	cout<<endl;
+	Maxsum(p,len);
+	cout<<"动态规划算法求最大子段和，子段为：" ;
+	for(int i=A[1];i<=A[2];i++)
+	{
+		cout<<p[i]<<" ";
+	}
+	cout<<endl;
+	
+	//加一，将物理位置转换为逻辑位置 
+	cout<<"起始位置："<<A[1]+1<<"结束位置："<<A[2]+1<<endl;	
+	cout<<"和："<<A[0]<<endl; 
+	cout<<"C[i]为: " ;
+	for(int i=0;i<len;i++)
+	{
+		cout<<"c["<<i+1<<"]="<<c[i]<<" ";
+	}cout<<endl;
+	return 0;
+ } 
